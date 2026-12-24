@@ -3,11 +3,11 @@
 iPhone için araç ana ekranı. Safari'de açıp "Ana Ekrana Ekle" ile kurulur.
 
 - Hız GPS'ten, hava durumu [Open-Meteo](https://open-meteo.com/)'dan gelir. Hava için yaklaşık konum bu hizmete gönderilir.
-- Yazılan adresler ve telefon numaraları yalnızca telefonda saklanır, bu depoda bulunmaz.
+- Yazılan adresler, telefon numaraları, yolculuk bilgisi ve park yeri yalnızca telefonda saklanır, bu depoda bulunmaz.
 
 ## Görsellerin kaynakları
 
-Fotoğraflar kırpıldı ve düzenlendi, gece ve hava görünümleri sonradan üretildi. Düzenlenen görseller aynı lisanslarla paylaşılır.
+Fotoğraflar kırpıldı ve düzenlendi, gece, gün batımı, tünel ve hava görünümleri sonradan üretildi. Düzenlenen görseller aynı lisanslarla paylaşılır.
 
 - Araç: [Dinkun Chen](https://commons.wikimedia.org/wiki/File:NISSAN_X-TRAIL_(T32)_China_(10).jpg), CC BY-SA 4.0
 - Aladağlar: [Zeynel Cebeci](https://commons.wikimedia.org/wiki/File:Aladaglar_2.JPG), CC BY-SA 3.0
