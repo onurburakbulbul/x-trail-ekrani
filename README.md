@@ -7,7 +7,7 @@ iPhone için araç ana ekranı. Safari'de açıp "Ana Ekrana Ekle" ile kurulur.
 
 ## Görsellerin kaynakları
 
-Fotoğraflar kırpıldı ve düzenlendi, gece, gün batımı, tünel ve hava görünümleri sonradan üretildi. Düzenlenen görseller aynı lisanslarla paylaşılır.
+Fotoğraflar kırpıldı ve düzenlendi, gece, gün batımı ve hava görünümleri sonradan üretildi. Düzenlenen görseller aynı lisanslarla paylaşılır.
 
 - Araç: [Dinkun Chen](https://commons.wikimedia.org/wiki/File:NISSAN_X-TRAIL_(T32)_China_(10).jpg), CC BY-SA 4.0
 - Aladağlar: [Zeynel Cebeci](https://commons.wikimedia.org/wiki/File:Aladaglar_2.JPG), CC BY-SA 3.0
