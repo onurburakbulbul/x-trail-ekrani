@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Üç katlı ev modeli</title>
+<meta name="claude:search" content="Üç katlı, her katı brüt 130 m² olan müstakil evin içinde gezilebilen 3B modeli. Ön kapıdan girilir, kumanda çubuğuyla yürünür, merdivenle katlara çıkılır, odalara tek dokunuşla gidilir. Pencerelerde dağ manzarası, gündüz, gün batımı ve gece görünümü, dışarıdan bakılan maket görünümü vardır. 3D house walkthrough, first person virtual tour, floor plan viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Evim"><meta name="theme-color" content="#0d2a33">
+<link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Barlow;font-weight:500;src:url(font/barlow-latin-500-normal.woff2)}@font-face{font-family:Barlow;font-weight:600;src:url(font/barlow-latin-600-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(font/barlow-latin-ext-500-normal.woff2);unicode-range:U+100-24F,U+1E00-1EFF}@font-face{font-family:Barlow;font-weight:600;src:url(font/barlow-latin-ext-600-normal.woff2);unicode-range:U+100-24F,U+1E00-1EFF}
+:root{color-scheme:dark;--vr:#0f6973;--t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0d2a33;color:#fff;font:500 17px/1.45 Barlow,system-ui,sans-serif}
+[hidden]{display:none!important}
+#v{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#v canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab}
+#tul{position:absolute;inset:0 0 auto;height:200px;background:linear-gradient(#06131c80,#06131c00);pointer-events:none}
+#lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lab>*{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font:500 13px/1.2 Barlow,sans-serif;color:#fff;background:#0d2a33d9;padding:4px 8px;border:0;border-radius:8px;min-height:0}
+#lab button{pointer-events:auto}#lab b{display:block;font-weight:600}#lab .dim{background:#c93f1a}
+header{position:absolute;inset:0 0 auto;padding:calc(14px + var(--t)) calc(16px + var(--r)) 0 calc(16px + var(--l));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;pointer-events:none}
+header>*{pointer-events:auto}
+#bas{pointer-events:none;text-shadow:0 1px 6px #06131c99}
+#ad{font-size:42px;line-height:1.05;font-weight:600;margin:0}#alt{margin:4px 0 0;font-size:18px}
+#plan{width:118px;height:96px;padding:6px;border-radius:14px;background:#0d2a33c7;border:1.5px solid #ffffff3d}
+#plan svg{display:block;width:100%;height:100%}
+#kr{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:520px}
+#kr button{display:grid;justify-items:center;gap:3px;padding:8px 2px 6px;border-radius:14px;background:#0a1f28a8;border:1.5px solid #ffffff3d;font-size:15px}
+#kr i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--vr)}
+#kr svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:600 17px/1.2 Barlow,system-ui,sans-serif;min-height:46px;border:0;border-radius:12px;padding:0 16px;background:#1d4a56;color:#fff;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ff8a66;outline-offset:2px}button[aria-pressed=true]{background:#fff;color:#0d2a33}.ana{background:#c93f1a}
+#kol{position:absolute;left:calc(26px + var(--l));bottom:calc(30px + var(--b));width:132px;height:132px;border-radius:50%;background:#0a1f2880;border:2px solid #ffffff66;touch-action:none;cursor:grab}
+#kol i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0006}
+#not{position:absolute;left:50%;bottom:calc(186px + var(--b));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 16px;border-radius:14px;background:#0d2a33e6;text-align:center;pointer-events:none}
+#kat{position:absolute;left:0;right:0;bottom:calc(16px + var(--b));display:flex;justify-content:center;pointer-events:none}
+#kat div{pointer-events:auto;display:flex;gap:4px;padding:6px;border-radius:18px;background:#0d2a33e6}#kat button{padding:0 12px;background:none}#kat button[aria-pressed=true]{background:#fff}
+.sayfa{position:fixed;inset:0;background:#0d2a33;overflow-y:auto;padding:calc(12px + var(--t)) calc(20px + var(--r)) calc(32px + var(--b)) calc(20px + var(--l))}
+.sayfa>*{max-width:900px;margin-inline:auto}
+.bs{display:flex;justify-content:space-between;align-items:center;position:sticky;top:calc(-12px - var(--t));margin-top:calc(-12px - var(--t));padding:calc(12px + var(--t)) 0 10px;background:#0d2a33;z-index:1}
+h1,h2{font-weight:600;line-height:1.1;margin:0}h1{font-size:30px}h2{font-size:20px;margin-bottom:12px}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 36px;margin-top:16px}
+.sr{display:flex;flex-wrap:wrap;gap:8px}.rn button{width:46px;padding:0;border-radius:50%;border:3px solid #0d2a33;box-shadow:0 0 0 2px #6f929b}.rn button[aria-pressed=true]{box-shadow:0 0 0 4px #fff}
+.ls{display:grid;gap:6px}.ls button{display:flex;justify-content:space-between;align-items:center;text-align:left}.ls span{font-weight:500;color:#d5e3e6;white-space:nowrap}
+p{margin:12px 0 0;color:#d5e3e6;max-width:62ch}#bas p{color:#fff}a{color:#ffb39c}
+label{display:flex;justify-content:space-between}input{width:100%;height:46px;margin:0;accent-color:#ff8a66}
+#ilk{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;background:linear-gradient(#0d2a3300 30%,#0d2a33f5 66%);padding:20px calc(24px + var(--r)) calc(28px + var(--b)) calc(24px + var(--l))}
+#ilk div{width:min(100%,460px)}#ilk h1{font-size:36px}#ilk button{width:100%;min-height:54px;margin-top:10px;font-size:19px}
+@media(max-height:520px){header{grid-template-columns:minmax(0,1fr) minmax(0,360px) auto;gap:12px}#kr{grid-column:2;grid-row:1}#ad{font-size:32px}#alt{font-size:16px}#kr button{padding:5px 2px 4px;font-size:14px;align-content:center}#kr i{width:32px;height:32px}
+#kol{width:112px;height:112px;bottom:calc(16px + var(--b))}#not{bottom:calc(20px + var(--b));max-width:52%}#ilk{align-content:center;justify-items:end;background:linear-gradient(90deg,#0d2a3300 25%,#0d2a33f5 62%)}#ilk div{width:min(48%,380px)}#ilk h1{font-size:30px}}
+</style></head><body>
+<div id="v"><div id="tul"></div><div id="lab"></div>
+<div id="hud" hidden><header><div id="bas"><h1 id="ad"></h1><p id="alt"></p></div><button id="plan" aria-label="Kat planı, odaları aç"></button><nav id="kr"></nav></header>
+<div id="kol" aria-hidden="true"><i></i></div><p id="not" role="status" hidden></p><nav id="kat" aria-label="Maket görünümü"><div></div></nav></div></div>
+<div id="od" class="sayfa" hidden role="dialog" aria-label="Odalar"><div class="bs"><h1>Odalar</h1><button class="ana kp">Kapat</button></div><div class="pn" id="ol"></div></div>
+<div id="ay" class="sayfa" hidden role="dialog" aria-label="Ayarlar"><div class="bs"><h1>Ayarlar</h1><button class="ana kp">Kapat</button></div><div class="pn">
+<section><h2>Gece ve gündüz</h2><div class="sr" id="md"></div><label for="saat" style="margin-top:14px"><span>Saat</span><output id="so" for="saat"></output></label><input id="saat" type="range" min="7" max="21" step="0.25"></section>
+<section><h2>Yürüme hızı</h2><div class="sr" id="hz"></div></section>
+<section><h2>Eşyalar</h2><div class="sr" id="es"></div></section>
+<section><h2>Cephe rengi</h2><div class="sr rn" id="cr"></div></section>
+<section><h2>Düğme rengi</h2><div class="sr rn" id="ak"></div></section>
+<section><h2>Ev hakkında</h2><p style="margin:0">Dıştan dışa 13 × 10 m, her kat brüt 130 m², toplam 390 m². Brüt alana duvarlar ve merdiven dahildir, balkonlar dahil değildir. Bu bir fikir modelidir, ruhsat ya da statik projesi yerine geçmez.</p></section></div>
+<section id="ekle" style="margin-top:30px"><h2>Ana ekrana ekle</h2><p>Bu sayfayı Safari'de aç, Paylaş düğmesine bas, "Ana Ekrana Ekle"yi seç. Simgesinden açınca tam ekran çalışır.</p></section>
+<p>Manzara: Aladağlar, <a href="https://commons.wikimedia.org/wiki/File:Aladaglar_2.JPG" target="_blank" rel="noopener">Zeynel Cebeci</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Fotoğraf kırpıldı, gece ve gün batımı görünümleri sonradan üretildi.</p></div>
+<div id="ilk"><div><h1>Evin gezmeye hazır</h1><p id="im">Ön kapıdan gir, odaları dolaş, merdivenle üst katlara çık.</p><button id="i1" class="ana" disabled>Hazırlanıyor</button><button id="i2" disabled>Dışarıdan bak</button></div></div>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="ev.js"></script></body></html>

@@ -6,6 +6,15 @@ iPhone için araç ana ekranı. Safari'de açıp "Ana Ekrana Ekle" ile kurulur.
 - Bulunduğun şehir telefonda hesaplanır, manzarası ilk girişte iner ve saklanır.
 - Yazılan adresler, telefon numaraları, yolculuk bilgisi ve park yeri yalnızca telefonda saklanır, bu depoda bulunmaz.
 
+## Üç katlı ev
+
+`ev/` klasörü ayrı bir uygulamadır: her katı brüt 130 m² olan üç katlı bir evin içinde yürünür. Kendi simgesiyle ana ekrana eklenir, internetsiz de açılır.
+
+- Ölçüler ve odalar `ev/ev.js` dosyasının başındadır.
+- 3B çizim: [three.js](https://threejs.org/) r128, MIT lisansı (`ev/lib/LICENSE`).
+- Pencerelerdeki manzara aşağıdaki Aladağlar fotoğrafıdır.
+- `ev/` içinde bir dosya değişince `ev/sw.js` başındaki sürüm de değişmelidir.
+
 ## Görsellerin kaynakları
 
 Fotoğraflar kırpıldı ve düzenlendi, gece, gün batımı ve hava görünümleri sonradan üretildi. Düzenlenen görseller aynı lisanslarla paylaşılır.
