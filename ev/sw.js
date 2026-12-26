@@ -1,4 +1,0 @@
-const A='evim-d1c97b5e',L=["./", "ev.js", "font/barlow-latin-500-normal.woff2", "font/barlow-latin-600-normal.woff2", "font/barlow-latin-ext-500-normal.woff2", "font/barlow-latin-ext-600-normal.woff2", "ikon-180.png", "img/aksam.webp", "img/gece.webp", "img/gunduz.webp", "lib/OrbitControls.js", "lib/three.min.js", "manifest.webmanifest"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(A).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('evim-')&&n!=A).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;e.respondWith(caches.open(A).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))});
