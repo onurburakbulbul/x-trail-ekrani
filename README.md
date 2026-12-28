@@ -4,7 +4,8 @@ iPhone için araç ana ekranı. Safari'de açıp "Ana Ekrana Ekle" ile kurulur.
 
 - Hız GPS'ten, hava durumu [Open-Meteo](https://open-meteo.com/)'dan gelir. Hava için yaklaşık konum bu hizmete gönderilir.
 - Bulunduğun şehir telefonda hesaplanır, manzarası ilk girişte iner ve saklanır.
-- Yazılan adresler, telefon numaraları, yolculuk bilgisi ve park yeri yalnızca telefonda saklanır, bu depoda bulunmaz.
+- Yön ve viraj GPS'ten, gün doğumu ve batımı güneşin konumundan hesaplanır; mevsim takvimden gelir.
+- Yazılan adresler, telefon numaraları, yolculuk geçmişi, gezilen şehirler ve park yeri yalnızca telefonda saklanır, bu depoda bulunmaz.
 
 ## Görsellerin kaynakları
 
