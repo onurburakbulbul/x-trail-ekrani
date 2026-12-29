@@ -1,6 +1,6 @@
 # X-Trail ekranı
 
-iPhone için araç ana ekranı. Safari'de açıp "Ana Ekrana Ekle" ile kurulur.
+iPhone ve Android için araç ana ekranı. iPhone'da Safari'den, Android'de Chrome'dan "Ana ekrana ekle" ile kurulur.
 
 - Hız GPS'ten, hava durumu [Open-Meteo](https://open-meteo.com/)'dan gelir. Hava için yaklaşık konum bu hizmete gönderilir.
 - Bulunduğun şehir telefonda hesaplanır, manzarası ilk girişte iner ve saklanır.
